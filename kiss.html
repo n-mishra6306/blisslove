@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can I Get a Kiss? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4081;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 180px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: absolute;
+        }
+
+        #yes-btn {
+            background: linear-gradient(135deg, #ff4081, #ff80ab);
+            color: white;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            z-index: 2;
+        }
+
+        #yes-btn:hover {
+            background: linear-gradient(135deg, #f50057, #ff4081);
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 12px 25px rgba(245, 0, 87, 0.4);
+        }
+
+        #no-btn {
+            background: linear-gradient(135deg, #b39ddb, #7e57c2);
+            color: white;
+            top: 0;
+            transition: all 0.5s ease;
+            z-index: 1;
+        }
+
+        #no-btn:hover {
+            cursor: not-allowed;
+        }
+
+        .message {
+            font-size: 1.8rem;
+            color: #555;
+            margin: 30px 0;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .success-message {
+            display: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff4081;
+            margin-top: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .kiss-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .kiss-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: floatUp 5s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            background-color: #ff4081;
+            display: inline-block;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            background-color: #ff4081;
+            border-radius: 50%;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .heart:before {
+            top: -50%;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: 50%;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: #888;
+            text-align: center;
+        }
+
+        .counter {
+            font-size: 1.5rem;
+            color: #ff4081;
+            font-weight: 600;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kiss-container" id="kissContainer"></div>
+    
+    <div class="container">
+        <h1>Hey Bliss... can I get a kiss? 😘</h1>
+        
+        <div class="message" id="message">
+            Please choose your answer below... I'm waiting! 💕
+        </div>
+        
+        <div class="buttons-container">
+            <button id="yes-btn">YES 💋</button>
+            <button id="no-btn">NO 🙈</button>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            YAYYY!! I'm so happy you said YES 😍❤️
+        </div>
+        
+        <div class="counter">
+            Attempts to click NO: <span id="counter">0</span>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Made with 💕 for the most amazing person
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const message = document.getElementById('message');
+            const successMessage = document.getElementById('successMessage');
+            const kissContainer = document.getElementById('kissContainer');
+            const counterElement = document.getElementById('counter');
+            const container = document.querySelector('.container');
+            
+            let counter = 0;
+            let isYesClicked = false;
+            
+            // Array of playful messages when trying to click NO
+            const playfulMessages = [
+                "Hey! Where are you going? 😜",
+                "You can't escape that easily! 🙈",
+                "Come on... give it a try! 😘",
+                "I know you want to say YES! 💕",
+                "Don't be shy! 😉",
+                "You're making this so difficult! 😂",
+                "Just click YES already! 💋",
+                "I'm not giving up that easily! 💪",
+                "You can run but you can't hide! 🏃‍♂️",
+                "Is that a NO or are you just playing hard to get? 😏"
+            ];
+            
+            // Function to get random position within screen bounds
+            function getRandomPosition() {
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+                
+                // Calculate available space (keeping button within container)
+                const maxX = containerRect.width - buttonRect.width - 20;
+                const maxY = containerRect.height - buttonRect.height - 20;
+                
+                // Generate random positions
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                return { x: randomX, y: randomY };
+            }
+            
+            // Function to move the NO button to a random position
+            function moveNoButton() {
+                if (isYesClicked) return;
+                
+                const newPos = getRandomPosition();
+                
+                // Apply the new position with smooth transition
+                noBtn.style.left = `${newPos.x}px`;
+                noBtn.style.top = `${newPos.y}px`;
+                
+                // Update the counter
+                counter++;
+                counterElement.textContent = counter;
+                
+                // Change the message randomly
+                if (counter % 3 === 0) {
+                    const randomMessage = playfulMessages[Math.floor(Math.random() * playfulMessages.length)];
+                    message.textContent = randomMessage;
+                }
+                
+                // Add a little bounce effect
+                noBtn.style.transform = `scale(0.95)`;
+                setTimeout(() => {
+                    noBtn.style.transform = `scale(1)`;
+                }, 100);
+            }
+            
+            // Function to create kiss emojis
+            function createKissEmojis() {
+                // Remove any existing emojis first
+                kissContainer.innerHTML = '';
+                
+                // Create 50 kiss emojis
+                for (let i = 0; i < 50; i++) {
+                    const kiss = document.createElement('div');
+                    kiss.classList.add('kiss-emoji');
+                    kiss.textContent = '💋';
+                    
+                    // Random position and animation delay
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    
+                    kiss.style.left = `${left}%`;
+                    kiss.style.animationDelay = `${delay}s`;
+                    kiss.style.fontSize = `${Math.random() * 2 + 1.5}rem`;
+                    
+                    kissContainer.appendChild(kiss);
+                }
+            }
+            
+            // Function to create confetti
+            function createConfetti() {
+                const colors = ['#ff4081', '#ff80ab', '#f50057', '#ffeb3b', '#7e57c2'];
+                
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Random properties
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 3;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const size = Math.random() * 10 + 5;
+                    
+                    confetti.style.left = `${left}%`;
+                    confetti.style.animationDelay = `${delay}s`;
+                    confetti.style.backgroundColor = color;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation completes
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }
+            }
+            
+            // Function to create hearts
+            function createHearts() {
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    
+                    // Random properties
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 2;
+                    const size = Math.random() * 20 + 10;
+                    const duration = Math.random() * 2 + 2;
+                    
+                    heart.style.left = `${left}%`;
+                    heart.style.width = `${size}px`;
+                    heart.style.height = `${size}px`;
+                    heart.style.animation = `floatUp ${duration}s linear ${delay}s forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, (duration + delay) * 1000);
+                }
+            }
+            
+            // Event listener for YES button
+            yesBtn.addEventListener('click', function() {
+                if (isYesClicked) return;
+                
+                isYesClicked = true;
+                
+                // Update UI
+                message.style.display = 'none';
+                successMessage.style.display = 'block';
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // Change background to more romantic color
+                document.body.style.background = 'linear-gradient(135deg, #ff4081 0%, #ff80ab 100%)';
+                
+                // Create animated elements
+                createKissEmojis();
+                createConfetti();
+                
+                // Create hearts periodically
+                setInterval(createHearts, 500);
+                
+                // Update message with romantic text
+                const romanticMessages = [
+                    "You just made my day! 😍",
+                    "I knew you'd say YES! 💕",
+                    "This is the best moment ever! 🌟",
+                    "My heart is racing right now! 💓",
+                    "You're the sweetest! 🥰"
+                ];
+                
+                // Change message every 3 seconds
+                let msgIndex = 0;
+                setInterval(() => {
+                    successMessage.textContent = romanticMessages[msgIndex];
+                    msgIndex = (msgIndex + 1) % romanticMessages.length;
+                }, 3000);
+            });
+            
+            // Event listeners for NO button
+            noBtn.addEventListener('mouseover', moveNoButton);
+            noBtn.addEventListener('click', moveNoButton);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+            
+            // Initialize with a random position for the NO button
+            const initialPos = getRandomPosition();
+            noBtn.style.left = `${initialPos.x}px`;
+            noBtn.style.top = `${initialPos.y}px`;
+            
+            // Add some initial hearts floating in background
+            setInterval(createHearts, 1000);
+        });
+    </script>
+</body>
+</html>
